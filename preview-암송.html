@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한중성경 암송 테스트</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f6f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #263859;
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      color: #263859;
+      border-bottom: 2px solid #e8eaf1;
+      padding-bottom: 8px;
+      margin-top: 36px;
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #1f2d4a;
+    }
+
+    .question {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .verse {
+      background: #f1f4fa;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      white-space: pre-line;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #ccd1dc;
+      border-radius: 8px;
+      font-size: 15px;
+      margin: 6px 0 10px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .options label {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 10px;
+      background: #f8f9fc;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      background: #263859;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 8px 6px 8px 0;
+    }
+
+    button:hover {
+      background: #1b2943;
+    }
+
+    .secondary {
+      background: #6b7280;
+    }
+
+    .secondary:hover {
+      background: #4b5563;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #fff8e1;
+      border-left: 4px solid #f5b700;
+      border-radius: 6px;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .correct {
+      color: #15803d;
+    }
+
+    .wrong {
+      color: #b91c1c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      border: 1px solid #d7dce8;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2f8;
+    }
+
+    footer {
+      text-align: center;
+      color: #666;
+      padding: 30px 10px;
+      font-size: 14px;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 23px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>한중성경 암송 테스트</h1>
+  <p>중국어 · 한국어 성경 구절 암송 연습</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h3>사용 방법</h3>
+    <p>
+      빈칸 문제는 답을 입력한 뒤 <strong>채점하기</strong>를 누르세요.
+      암송형 문제는 직접 작성 후 <strong>정답 보기</strong>로 확인할 수 있습니다.
+    </p>
+    <button onclick="checkAll()">전체 채점하기</button>
+    <button class="secondary" onclick="showAllAnswers()">전체 정답 보기</button>
+    <button class="secondary" onclick="resetTest()">초기화</button>
+    <div id="totalResult" class="result"></div>
+  </div>
+
+  <h2>A. 빈칸 채우기 — 한국어</h2>
+
+  <section class="card quiz" data-answer="감동,교훈,책망,온전,온전">
+    <h3>1. 성경에 대하여 【딤후 3:16~17】</h3>
+    <p class="verse">
+모든 성경은 하나님의 ______으로 된 것으로 ______과 ______과 바르게 함과 의로 교육하기에 유익하니
+이는 하나님의 사람으로 ______케 하며 모든 선한 일을 행하기에 ______케 하려 함이니라.
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요. 예: 감동,교훈,책망,온전,온전" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 감동 / 교훈 / 책망 / 온전 / 온전</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="인생,후회,행치,실행">
+    <h3>2. 하나님에 대하여 【민 23:19】</h3>
+    <p class="verse">
+하나님은 ______이 아니시니 식언치 않으시고 인자가 아니시니 ______가 없으시도다.
+어찌 그 말씀하신 바를 ______ 않으시며 하신 말씀을 ______치 않으시랴.
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 인생 / 후회 / 행치 / 실행</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="길,진리,생명,아버지">
+    <h3>3. 그리스도에 대하여 【요 14:6】</h3>
+    <p class="verse">
+예수께서 가라사대 내가 곧 ______이요 ______요 ______이니
+나로 말미암지 않고는 ______께로 올 자가 없느니라.
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 길 / 진리 / 생명 / 아버지</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="생명,안개">
+    <h3>4. 인생에 대하여 【약 4:14】</h3>
+    <p class="verse">
+내일 일을 너희가 알지 못하는도다 너희 ______이 무엇이뇨
+너희는 잠간 보이다가 없어지는 ______니라.
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 생명 / 안개</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="의인,무익">
+    <h3>5. 죄에 대하여 【롬 3:10~12】</h3>
+    <p class="verse">
+기록한바 ______은 없나니 하나도 없으며
+깨닫는 자도 없고 하나님을 찾는 자도 없고
+다 치우쳐 한가지로 ______하게 되고 선을 행하는 자는 없나니 하나도 없도다.
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 의인 / 무익</div>
+    <div class="result"></div>
+  </section>
+
+  <h2>B. 빈칸 채우기 — 중국어</h2>
+
+  <section class="card quiz" data-answer="默示,完全">
+    <h3>6. 关于圣经 【提后 3:16~17】</h3>
+    <p class="verse">
+圣经都是神所______的，于教训，督责，使人归正，教导人学义，都是有益的。
+叫属神的人得以______，预备行各样的善事。
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요. 예: 默示,完全" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 默示 / 完全</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="道路,真理,生命,父">
+    <h3>7. 关于基督 【约 14:6】</h3>
+    <p class="verse">
+耶稣说，我就是______，______，______。
+若不借着我，没有人能到______那里去。
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 道路 / 真理 / 生命 / 父</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="恩,信,行为">
+    <h3>8. 关于得救 【弗 2:8~9】</h3>
+    <p class="verse">
+你们得救是本乎______，也因着______，这并不是出于自己，乃是神所赐的。
+也不是出于______，免得有人自夸。
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 恩 / 信 / 行为</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="独生子,灭亡,永生">
+    <h3>9. 关于永生 【约 3:16】</h3>
+    <p class="verse">
+神爱世人，甚至将他的______赐给他们，
+叫一切信他的，不至______，反得______。
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 独生子 / 灭亡 / 永生</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="罪孽,罪恶">
+    <h3>10. 关于罪 【赛 59:1~3】</h3>
+    <p class="verse">
+但你们的______使你们与神隔绝，
+你们的______使他掩面不听你们。
+    </p>
+    <input type="text" placeholder="정답을 쉼표로 구분해서 입력하세요." />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 罪孽 / 罪恶</div>
+    <div class="result"></div>
+  </section>
+
+  <h2>C. 한중 매칭 문제</h2>
+
+  <section class="card quiz" data-answer="B,D,A,C,E">
+    <h3>11. 중국어 구절과 한국어 의미 연결</h3>
+    <table>
+      <tr>
+        <th>번호</th>
+        <th>중국어</th>
+        <th>보기</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>神爱世人，甚至将他的独生子赐给他们</td>
+        <td>A. 너희가 그 은혜를 인하여 믿음으로 말미암아 구원을 얻었나니</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>我就是道路，真理，生命</td>
+        <td>B. 하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>你们得救是本乎恩，也因着信</td>
+        <td>C. 죄의 삯은 사망이요</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>因为罪的工价乃是死</td>
+        <td>D. 내가 곧 길이요 진리요 생명이니</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>人活着，不是单靠食物</td>
+        <td>E. 사람이 떡으로만 살 것이 아니요</td>
+      </tr>
+    </table>
+    <input type="text" placeholder="정답 입력 예: B,D,A,C,E" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 1-B, 2-D, 3-A, 4-C, 5-E</div>
+    <div class="result"></div>
+  </section>
+
+  <h2>D. 한국어 → 중국어 암송</h2>
+
+  <section class="card">
+    <h3>12. 【행 4:12】</h3>
+    <p class="question">다음 한국어 구절을 중국어로 암송해 보세요.</p>
+    <p class="verse">
+다른 이로서는 구원을 얻을 수 없나니
+천하 인간에 구원을 얻을만한 다른 이름을 우리에게 주신 일이 없음이니라.
+    </p>
+    <textarea placeholder="중국어 답안을 입력하세요."></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      除他以外，别无拯救。因为在天下人间，没有赐下别的名，我们可以靠着得救。
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>13. 【롬 6:23】</h3>
+    <p class="question">다음 한국어 구절을 중국어로 암송해 보세요.</p>
+    <p class="verse">
+죄의 삯은 사망이요 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생이니라.
+    </p>
+    <textarea placeholder="중국어 답안을 입력하세요."></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      因为罪的工价乃是死。惟有神的恩赐，在我们的主基督耶稣里乃是永生。
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>14. 【요일 4:16】</h3>
+    <p class="question">다음 한국어 구절을 중국어로 암송해 보세요.</p>
+    <p class="verse">
+하나님은 사랑이시라 사랑 안에 거하는 자는 하나님 안에 거하고 하나님도 그 안에 거하시느니라.
+    </p>
+    <textarea placeholder="중국어 답안을 입력하세요."></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      神就是爱。住在爱里面的，就是住在神里面，神也住在他里面。
+    </div>
+  </section>
+
+  <h2>E. 중국어 → 한국어 암송</h2>
+
+  <section class="card">
+    <h3>15. 【요 17:3】</h3>
+    <p class="question">다음 중국어 구절을 한국어로 암송해 보세요.</p>
+    <p class="verse">认识你独一的真神，并且认识你所差来的耶稣基督，这就是永生。</p>
+    <textarea placeholder="한국어 답안을 입력하세요."></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      영생은 곧 유일하신 참 하나님과 그의 보내신 자 예수 그리스도를 아는 것이니이다.
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>16. 【딤전 1:15】</h3>
+    <p class="question">다음 중국어 구절을 한국어로 암송해 보세요.</p>
+    <p class="verse">基督耶稣降世，为要拯救罪人。</p>
+    <textarea placeholder="한국어 답안을 입력하세요."></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      그리스도 예수께서 죄인을 구원하시려고 세상에 임하셨다.
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>17. 【약 2:10】</h3>
+    <p class="question">다음 중국어 구절을 한국어로 암송해 보세요.</p>
+    <p class="verse">凡遵守全律法的，只在一条上跌倒，他就是犯了众条。</p>
+    <textarea placeholder="한국어 답안을 입력하세요."></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      누구든지 온 율법을 지키다가 그 하나에 거치면 모두 범한 자가 되나니.
+    </div>
+  </section>
+
+  <h2>F. 장절 맞히기</h2>
+
+  <section class="card quiz" data-answer="마4:4">
+    <h3>18. 장절 맞히기</h3>
+    <p class="verse">사람이 떡으로만 살 것이 아니요 하나님의 입으로 나오는 모든 말씀으로 살 것이라</p>
+    <input type="text" placeholder="예: 마 4:4" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 마 4:4</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="요14:6">
+    <h3>19. 장절 맞히기</h3>
+    <p class="verse">내가 곧 길이요 진리요 생명이니</p>
+    <input type="text" placeholder="예: 요 14:6" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 요 14:6</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="엡2:8~9">
+    <h3>20. 장절 맞히기</h3>
+    <p class="verse">너희가 그 은혜를 인하여 믿음으로 말미암아 구원을 얻었나니</p>
+    <input type="text" placeholder="예: 엡 2:8~9" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 엡 2:8~9</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="히9:27~28">
+    <h3>21. 장절 맞히기</h3>
+    <p class="verse">한번 죽는 것은 사람에게 정하신 것이요 그 후에는 심판이 있으리니</p>
+    <input type="text" placeholder="예: 히 9:27~28" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 히 9:27~28</div>
+    <div class="result"></div>
+  </section>
+
+  <h2>G. 순서 배열</h2>
+
+  <section class="card quiz" data-answer="2,3,1">
+    <h3>22. 요 3:16 한국어 순서 배열</h3>
+    <p>다음 구절을 올바른 순서로 배열하세요.</p>
+    <ol>
+      <li>멸망치 않고 영생을 얻게 하려 하심이니라</li>
+      <li>하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니</li>
+      <li>이는 저를 믿는 자마다</li>
+    </ol>
+    <input type="text" placeholder="예: 2,3,1" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 2 → 3 → 1</div>
+    <div class="result"></div>
+  </section>
+
+  <section class="card quiz" data-answer="2,3,1">
+    <h3>23. 约 14:6 중국어 순서 배열</h3>
+    <p>다음 구절을 올바른 순서로 배열하세요.</p>
+    <ol>
+      <li>没有人能到父那里去</li>
+      <li>我就是道路，真理，生命</li>
+      <li>若不借着我</li>
+    </ol>
+    <input type="text" placeholder="예: 2,3,1" />
+    <button onclick="checkQuestion(this)">채점하기</button>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">정답: 2 → 3 → 1</div>
+    <div class="result"></div>
+  </section>
+
+  <h2>H. 고급 암송 테스트</h2>
+
+  <section class="card">
+    <h3>24. 【엡 2:8~9 / 弗 2:8~9】</h3>
+    <p>한국어와 중국어를 모두 암송하세요.</p>
+    <textarea placeholder="한국어 암송"></textarea>
+    <textarea placeholder="중국어 암송"></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      <strong>한국어:</strong><br>
+      너희가 그 은혜를 인하여 믿음으로 말미암아 구원을 얻었나니 이것이 너희에게서 난 것이 아니요 하나님의 선물이라 행위에서 난 것이 아니니 이는 누구든지 자랑치 못하게 함이니라.
+      <br><br>
+      <strong>중국어:</strong><br>
+      你们得救是本乎恩，也因着信，这并不是出于自己，乃是神所赐的。也不是出于行为，免得有人自夸。
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>25. 【요 3:16 / 约 3:16】</h3>
+    <p>한국어와 중국어를 모두 암송하세요.</p>
+    <textarea placeholder="한국어 암송"></textarea>
+    <textarea placeholder="중국어 암송"></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      <strong>한국어:</strong><br>
+      하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라.
+      <br><br>
+      <strong>중국어:</strong><br>
+      神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不至灭亡，反得永生。
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>26. 【요 14:6 / 约 14:6】</h3>
+    <p>한국어와 중국어를 모두 암송하세요.</p>
+    <textarea placeholder="한국어 암송"></textarea>
+    <textarea placeholder="중국어 암송"></textarea>
+    <button class="secondary" onclick="toggleAnswer(this)">정답 보기</button>
+    <div class="answer">
+      <strong>한국어:</strong><br>
+      예수께서 가라사대 내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라.
+      <br><br>
+      <strong>중국어:</strong><br>
+      耶稣说，我就是道路，真理，生命。若不借着我，没有人能到父那里去。
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  한중성경 암송 테스트 · 개인 및 소그룹 학습용
+</footer>
+
+<script>
+  function normalize(text) {
+    return text
+      .replace(/\s+/g, "")
+      .replace(/[，、/|]/g, ",")
+      .replace(/：/g, ":")
+      .replace(/-/g, "~")
+      .trim();
+  }
+
+  function checkQuestion(button) {
+    const card = button.closest(".quiz");
+    const input = card.querySelector("input");
+    const result = card.querySelector(".result");
+
+    const userAnswer = normalize(input.value);
+    const correctAnswer = normalize(card.dataset.answer);
+
+    if (!userAnswer) {
+      result.textContent = "답을 입력해 주세요.";
+      result.className = "result wrong";
+      return false;
+    }
+
+    if (userAnswer === correctAnswer) {
+      result.textContent = "정답입니다!";
+      result.className = "result correct";
+      return true;
+    } else {
+      result.textContent = "오답입니다. 다시 확인해 보세요.";
+      result.className = "result wrong";
+      return false;
+    }
+  }
+
+  function checkAll() {
+    const quizzes = document.querySelectorAll(".quiz");
+    let correct = 0;
+
+    quizzes.forEach(card => {
+      const button = card.querySelector("button");
+      if (checkQuestion(button)) correct++;
+    });
+
+    const total = quizzes.length;
+    const totalResult = document.getElementById("totalResult");
+    totalResult.textContent = `총 ${total}문제 중 ${correct}문제 정답입니다.`;
+    totalResult.className = correct === total ? "result correct" : "result wrong";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleAnswer(button) {
+    const card = button.closest(".card");
+    const answer = card.querySelector(".answer");
+
+    if (!answer) return;
+
+    if (answer.style.display === "block") {
+      answer.style.display = "none";
+      button.textContent = "정답 보기";
+    } else {
+      answer.style.display = "block";
+      button.textContent = "정답 숨기기";
+    }
+  }
+
+  function showAllAnswers() {
+    document.querySelectorAll(".answer").forEach(answer => {
+      answer.style.display = "block";
+    });
+  }
+
+  function resetTest() {
+    document.querySelectorAll("input, textarea").forEach(el => {
+      el.value = "";
+    });
+
+    document.querySelectorAll(".answer").forEach(answer => {
+      answer.style.display = "none";
+    });
+
+    document.querySelectorAll(".result").forEach(result => {
+      result.textContent = "";
+      result.className = "result";
+    });
+
+    document.querySelectorAll("button").forEach(button => {
+      if (button.textContent === "정답 숨기기") {
+        button.textContent = "정답 보기";
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
